@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tracking Checker – mehzin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --card: #111827;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --danger: #f97373;
+      --success: #4ade80;
+      --border: #1f2937;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 960px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(147,51,234,0.12));
+      padding: 1px;
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .app {
+      background: radial-gradient(circle at top left, #020617 0, #020617 40%, #020617 100%);
+      border-radius: 27px;
+      padding: 24px 24px 28px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .title-block h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .title-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.2);
+    }
+
+    .input-card {
+      background: radial-gradient(circle at top left, #111827 0, #020617 60%);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 18px 18px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .input-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .input-wrapper {
+      flex: 1 1 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 2px;
+      background: #020617;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.9);
+    }
+
+    .input-row span {
+      padding: 0 10px;
+      font-size: 12px;
+      color: var(--muted);
+      border-right: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    input[type="text"] {
+      border: none;
+      outline: none;
+      flex: 1;
+      padding: 9px 10px;
+      font-size: 13px;
+      background: transparent;
+      color: var(--text);
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: radial-gradient(circle at top left, #38bdf8, #6366f1);
+      color: #0f172a;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: 0 14px 32px rgba(56, 189, 248, 0.6);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-icon {
+      font-size: 14px;
+    }
+
+    .helper {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #facc15;
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 12px;
+      margin: 4px 0 10px;
+    }
+
+    .results-card {
+      background: rgba(15, 23, 42, 0.92);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 14px 16px 16px;
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .results-header-title {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .results-url {
+      font-size: 12px;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    th, td {
+      padding: 8px 9px;
+      border-bottom: 1px solid rgba(30, 64, 175, 0.5);
+    }
+
+    th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      background: linear-gradient(to right, rgba(15,23,42,0.9), rgba(15,23,42,0.5));
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .status-chip.success {
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--success);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .status-chip.fail {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--muted);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .status-chip.warn {
+      background: rgba(250, 204, 21, 0.15);
+      color: #facc15;
+      border: 1px solid rgba(234, 179, 8, 0.65);
+    }
+
+    .pill-dot-mini {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+
+    .pill-dot-mini.success { background: var(--success); }
+    .pill-dot-mini.fail { background: #6b7280; }
+    .pill-dot-mini.warn { background: #facc15; }
+
+    .details {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .muted {
+      color: #6b7280;
+    }
+
+    .loader {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(15, 23, 42, 0.7);
+      border-top-color: var(--accent);
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        padding: 18px 16px 22px;
+      }
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .results-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="app">
+      <div class="header">
+        <div class="title-block">
+          <div class="title-badge">Mehzin Labs</div>
+          <centre><h1>Server Side Tracking Checker</h1></centre>
+          <p class="subtitle">
+            Quickly see if a site is running GTM, analytics, or ad pixels.
+          </p>
+        </div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          Live inspector
+        </div>
+      </div>
+
+      <div class="input-card">
+        <div class="input-wrapper">
+          <div class="input-label">Website URL</div>
+          <div class="input-row">
+            <span>https://</span>
+            <input type="text" id="url" placeholder="example.com">
+          </div>
+          <div class="helper">Paste any home page URL. The checker will scan the HTML for tags and pixels.</div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
+          <button id="scanBtn">
+            <span class="btn-icon">⚡</span>
+            <span>Run scan</span>
+          </button>
+          <div class="status-badge" id="statusBadge">
+            <span class="status-dot"></span>
+            Ready
+          </div>
+        </div>
+      </div>
+
+      <div id="error" class="error"></div>
+
+      <div id="result" class="results-card" style="display:none;">
+        <div class="results-header">
+          <div>
+            <div class="results-header-title">Scan result</div>
+            <div class="results-url" id="resultUrl"></div>
+          </div>
+          <div class="helper muted">
+            Static HTML analysis only; some runtime or server-side tags may not be visible.
+          </div>
+        </div>
+        <table id="resultTable"></table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const scanBtn = document.getElementById('scanBtn');
+    const urlInput = document.getElementById('url');
+    const errorEl = document.getElementById('error');
+    const resultCard = document.getElementById('result');
+    const resultUrl = document.getElementById('resultUrl');
+    const resultTable = document.getElementById('resultTable');
+    const statusBadge = document.getElementById('statusBadge');
+
+    function setStatus(text, loading) {
+      statusBadge.innerHTML = '';
+      const dot = document.createElement('span');
+      dot.className = 'status-dot';
+      if (loading) {
+        dot.innerHTML = '';
+        dot.className = 'loader';
+      }
+      const label = document.createElement('span');
+      label.textContent = text;
+      statusBadge.appendChild(dot);
+      statusBadge.appendChild(label);
+    }
+
+    scanBtn.addEventListener('click', () => {
+      const raw = urlInput.value.trim();
+      errorEl.textContent = '';
+      resultCard.style.display = 'none';
+
+      if (!raw) {
+        errorEl.textContent = 'Please enter a URL.';
+        return;
+      }
+
+      let url = raw;
+      if (!/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+      }
+
+      setStatus('Scanning…', true);
+      scanBtn.disabled = true;
+
+      fetch('check.php?url=' + encodeURIComponent(url))
+        .then(res => res.json())
+        .then(data => {
+          scanBtn.disabled = false;
+          setStatus('Ready', false);
+
+          if (data.error) {
+            errorEl.textContent = data.error;
+            return;
+          }
+
+          resultUrl.textContent = data.url || url;
+          resultTable.innerHTML = '';
+
+          function renderRow(label, status, details, type) {
+            const tr = document.createElement('tr');
+            const tdItem = document.createElement('td');
+            const tdStatus = document.createElement('td');
+            const tdDetails = document.createElement('td');
+
+            tdItem.textContent = label;
+
+            const chip = document.createElement('span');
+            chip.className = 'status-chip ' + type;
+            const dot = document.createElement('span');
+            dot.className = 'pill-dot-mini ' + type;
+            const txt = document.createElement('span');
+            txt.textContent = status;
+
+            chip.appendChild(dot);
+            chip.appendChild(txt);
+            tdStatus.appendChild(chip);
+
+            tdDetails.className = 'details';
+            tdDetails.textContent = details || '-';
+
+            tr.appendChild(tdItem);
+            tr.appendChild(tdStatus);
+            tr.appendChild(tdDetails);
+            resultTable.appendChild(tr);
+          }
+
+          const head = document.createElement('tr');
+          head.innerHTML = '<th>Item</th><th>Status</th><th>Details</th>';
+          resultTable.appendChild(head);
+
+          const gtmFound = data.gtm && data.gtm.found;
+          const gtmIds = (data.gtm && data.gtm.containers || []).join(', ') || '-';
+          renderRow('GTM', gtmFound ? 'Found' : 'Not found', gtmIds, gtmFound ? 'success' : 'fail');
+
+          const gaFound = !!data.google_analytics;
+          renderRow('Google Analytics', gaFound ? 'Found' : 'Not found', '-', gaFound ? 'success' : 'fail');
+
+          const metaFound = !!data.meta_pixel;
+          renderRow('Meta Pixel', metaFound ? 'Found' : 'Not found', '-', metaFound ? 'success' : 'fail');
+
+          const other = (data.other_pixels || []);
+          const otherFound = other.length > 0;
+          renderRow('Other pixels', otherFound ? 'Found' : 'Not found', otherFound ? other.join(', ') : 'None', otherFound ? 'success' : 'fail');
+
+          const ss = data.server_side_tracking || {};
+          const ssFound = !!ss.suspected;
+          const ssEvidence = (ss.evidence || []).join(', ') || '-';
+          renderRow('Server-side tracking', ssFound ? 'Suspected' : 'Not detected', ssEvidence, ssFound ? 'warn' : 'fail');
+
+          resultCard.style.display = 'block';
+        })
+        .catch(() => {
+          scanBtn.disabled = false;
+          setStatus('Ready', false);
+          errorEl.textContent = 'Request failed. Please try again.';
+        });
+    });
+  </script>
+</body>
+</html>
